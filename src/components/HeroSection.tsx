@@ -177,7 +177,7 @@ export const HeroSection: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Lock className="h-4 w-4 text-[#063B46]" />
                   <span className="font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-                    HARJIT NARAYAN
+                    {personal.name}
                   </span>
                 </div>
                 <span className="rounded bg-[#071D29] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C4E83D]">

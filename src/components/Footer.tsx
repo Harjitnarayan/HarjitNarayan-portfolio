@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <div className="font-display text-lg font-extrabold tracking-tight text-[#F7F6EF]">
-              HARJIT NARAYAN<span className="text-[#C4E83D]">.</span>
+              {portfolioData.personal.name}<span className="text-[#C4E83D]">.</span>
             </div>
             <p className="mt-1 font-mono text-xs tracking-wider text-[#A88BFF]">
               {portfolioData.personal.pillars.join(' · ')}

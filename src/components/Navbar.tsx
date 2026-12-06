@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-sm font-bold tracking-wider text-[#F7F6EF]">
-              HARJIT NARAYAN
+              {portfolioData.personal.name}
             </span>
             <span className="font-mono text-[10px] tracking-widest text-[#A88BFF]">
               SEC · DEV · UX

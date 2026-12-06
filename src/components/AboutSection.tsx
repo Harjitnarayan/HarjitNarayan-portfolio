@@ -58,7 +58,7 @@ export const AboutSection: React.FC = () => {
               </div>
               <div className="mt-3 flex items-center justify-between px-1 text-[#F7F6EF]">
                 <span className="font-mono text-xs uppercase tracking-wider text-[#C4E83D]">
-                  HARJIT NARAYAN
+                  {personal.name}
                 </span>
                 <span className="font-mono text-[11px] text-[#F7F6EF]/70">
                   SRMIST · 3RD YEAR CS

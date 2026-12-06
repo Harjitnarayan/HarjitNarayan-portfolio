@@ -79,20 +79,20 @@ export interface BeyondCodingItem {
 
 export const portfolioData = {
   personal: {
-    name: 'HARJIT NARAYAN',
-    firstName: 'Harjit',
+    name: 'M S HARJIT NARAYAN',
+    firstName: 'M S Harjit',
     lastName: 'Narayan',
     eyebrow: 'CYBERSECURITY | DEVELOPMENT | DESIGN',
     heroHeadline: 'BUILDING SECURE. DESIGNING BETTER. CREATING DIGITAL EXPERIENCES.',
     heroIntro:
-      "I'm Harjit Narayan, a Computer Science student passionate about cybersecurity, web development, and UI/UX design. I enjoy combining technology and creativity to build meaningful digital experiences.",
+      "I'm M S Harjit Narayan, a Computer Science student passionate about cybersecurity, web development, and UI/UX design. I enjoy combining technology and creativity to build meaningful digital experiences.",
     pillars: [
       'I UNDERSTAND TECHNOLOGY.',
       'I BUILD DIGITAL SOLUTIONS.',
       'I THINK CREATIVELY.',
     ],
     profileImage: '/images/harjit-profile.jpg',
-    profileImageAlt: 'Portrait of Harjit Narayan',
+    profileImageAlt: 'Portrait of M S Harjit Narayan',
     aboutHeading: 'A LITTLE ABOUT ME',
     aboutParagraphs: [
       "I'm a third-year Computer Science student specializing in Cybersecurity. I'm passionate about understanding how technology works, building useful web applications, and designing intuitive user experiences.",
