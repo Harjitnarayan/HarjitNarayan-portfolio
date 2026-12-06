@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowUpRight,
   CheckCircle2,
   FolderGit2,
@@ -66,7 +67,11 @@ export const ContactSection: React.FC = () => {
         setFormState({ name: '', email: '', subject: '', message: '' });
       } catch {
         setStatus('error');
-        setFeedback('Could not deliver via configured endpoint. Please verify formEndpoint.');
+        setFeedback(
+          contact.formEndpoint.includes('script.google.com')
+            ? 'Could not reach Apps Script Web App. Ensure it is deployed with "Who has access: Anyone" (new version).'
+            : 'Could not deliver via configured endpoint. Please verify formEndpoint.'
+        );
       }
       return;
     }
@@ -262,7 +267,11 @@ export const ContactSection: React.FC = () => {
                       : 'border-[#063B46] bg-[#C4E83D]/35 text-[#111111]'
                   }`}
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#063B46]" />
+                  {status === 'error' ? (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                  ) : (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#063B46]" />
+                  )}
                   <span>{feedback}</span>
                 </div>
               )}

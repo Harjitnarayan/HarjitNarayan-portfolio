@@ -456,7 +456,7 @@ export const portfolioData = {
       },
     ],
     formEndpoint:
-      'https://script.google.com/macros/s/AKfycbz7_BiQKlpLK-KcQB1GcHI2Z1UTI4vAbFLO0HSL7qA6WOMmZZRH4CAk5C3XMtmkYmZ9_Q/exec' as
+      'https://script.google.com/macros/s/AKfycbxcBWFZDg5IPFfosKLd8My-MiAOWR8K9tKjMz96iiP4walT-xB9lt7gw5Meiqa6Qtn-Ow/exec' as
         | string
         | null,
   },
