@@ -91,7 +91,7 @@ export const portfolioData = {
       'I BUILD DIGITAL SOLUTIONS.',
       'I THINK CREATIVELY.',
     ],
-    profileImage: '/images/harjit-profile.jpg',
+    profileImage: './images/harjit-profile.jpg',
     profileImageAlt: 'Portrait of M S Harjit Narayan',
     aboutHeading: 'A LITTLE ABOUT ME',
     aboutParagraphs: [
@@ -186,7 +186,7 @@ export const portfolioData = {
       category: 'AI / Computer Vision / Security',
       description:
         'An AI-based vehicle number plate verification system designed to detect manipulated, suspicious, and non-standard vehicle number plates.',
-      image: '/images/project-roadvision.jpg',
+      image: './images/project-roadvision.jpg',
       imageAlt: 'RoadVision Smart ANPR Verification system mockup preview',
       isPlaceholderImage: true,
       technologies: ['Python', 'Computer Vision', 'OCR', 'Verification Dashboard', 'Web UI'],
@@ -210,7 +210,7 @@ export const portfolioData = {
       category: 'Full-Stack Web Platform',
       description:
         'A student-focused educational platform designed to make academic resources accessible and organized.',
-      image: '/images/project-studyhive.jpg',
+      image: './images/project-studyhive.jpg',
       imageAlt: 'StudyHive Student Learning Platform interface mockup preview',
       isPlaceholderImage: true,
       technologies: ['HTML', 'CSS', 'JavaScript', 'Role Auth', 'Database Integration'],
@@ -234,7 +234,7 @@ export const portfolioData = {
       category: 'AI / 3D Canvas / Full-Stack',
       description:
         'AI-powered interior design platform. Upload a room photo, get AI-generated redesigned interiors, and customize your space in an interactive 3D canvas.',
-      image: '/images/project-stylenest.png',
+      image: './images/project-stylenest.png',
       imageAlt: 'StyleNest AI interactive 3D interior design platform preview',
       isPlaceholderImage: true,
       technologies: [
@@ -265,7 +265,7 @@ export const portfolioData = {
       category: 'Full-Stack Web Application',
       description:
         'A full-stack food delivery web app with a cinematic hero, seasonal menus, wallet payments, and a live admin dashboard.',
-      image: '/images/project-dinedash.png',
+      image: './images/project-dinedash.png',
       imageAlt: 'DineDash full-stack food delivery and admin dashboard preview',
       isPlaceholderImage: true,
       technologies: [
@@ -306,7 +306,7 @@ export const portfolioData = {
       category: 'UI/UX Concepts',
       tool: 'Figma',
       summary: 'High-contrast telemetry dashboard exploration balancing alert legibility and clean spacing.',
-      image: '/images/design-collage.jpg',
+      image: './images/design-collage.jpg',
       palette: ['#071D29', '#C4E83D', '#A88BFF'],
       aspect: 'tall',
       isPlaceholder: true,
