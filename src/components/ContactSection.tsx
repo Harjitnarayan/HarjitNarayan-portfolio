@@ -45,15 +45,22 @@ export const ContactSection: React.FC = () => {
 
     setStatus('submitting');
 
-    // If user configures a real Formspree/Web3Forms endpoint in portfolioData.ts, send via fetch
+    // If user configures a Google Apps Script Web App, Formspree, or Web3Forms endpoint in portfolioData.ts
     if (contact.formEndpoint) {
       try {
+        const isAppsScript = contact.formEndpoint.includes('script.google.com');
         const res = await fetch(contact.formEndpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          headers: isAppsScript
+            ? { 'Content-Type': 'text/plain;charset=utf-8' }
+            : { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(formState),
         });
         if (!res.ok) throw new Error('Request failed');
+        const data = await res.json().catch(() => null);
+        if (data && data.ok === false) {
+          throw new Error(data.error || 'Submission rejected');
+        }
         setStatus('sent');
         setFeedback('Message sent successfully. Thank you for reaching out!');
         setFormState({ name: '', email: '', subject: '', message: '' });

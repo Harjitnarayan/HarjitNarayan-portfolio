@@ -455,6 +455,9 @@ export const portfolioData = {
         isPlaceholder: true,
       },
     ],
-    formEndpoint: null as string | null, // Optional: add Formspree / Web3Forms endpoint later
+    formEndpoint:
+      'https://script.google.com/macros/s/AKfycbz7_BiQKlpLK-KcQB1GcHI2Z1UTI4vAbFLO0HSL7qA6WOMmZZRH4CAk5C3XMtmkYmZ9_Q/exec' as
+        | string
+        | null,
   },
 };
