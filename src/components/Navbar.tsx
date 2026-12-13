@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, ShieldCheck, X } from 'lucide-react';
+import { ArrowDown, Menu, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export const Navbar: React.FC = () => {
@@ -96,18 +96,18 @@ export const Navbar: React.FC = () => {
           })}
         </ul>
 
-        {/* Right Status + Mobile Trigger */}
+        {/* Right Résumé Pill + Mobile Trigger */}
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick('#contact');
-            }}
-            className="hidden items-center gap-1.5 rounded-full border border-[#C4E83D]/50 bg-[#063B46] px-3.5 py-1.5 font-mono text-xs font-medium text-[#C4E83D] transition-colors hover:bg-[#C4E83D] hover:text-[#111111] sm:inline-flex"
+            href={portfolioData.personal.resumeUrl}
+            download={portfolioData.personal.resumeFileName}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Résumé PDF"
+            className="hidden items-center gap-1.5 rounded-full bg-[#C4E83D] px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] transition-transform hover:-translate-y-0.5 hover:brightness-105 sm:inline-flex"
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>CONNECT</span>
+            <span>RÉSUMÉ</span>
+            <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
           </a>
 
           <button
@@ -155,6 +155,18 @@ export const Navbar: React.FC = () => {
                   </li>
                 );
               })}
+              <li className="pt-2">
+                <a
+                  href={portfolioData.personal.resumeUrl}
+                  download={portfolioData.personal.resumeFileName}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C4E83D] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111]"
+                >
+                  <span>RÉSUMÉ</span>
+                  <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
+                </a>
+              </li>
             </ul>
           </motion.div>
         )}

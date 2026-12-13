@@ -38,25 +38,28 @@ export interface ProjectItem {
   accentColor: 'lime' | 'purple' | 'teal';
 }
 
-export type DesignCategory =
-  | 'All'
-  | 'UI/UX Concepts'
-  | 'Website Interfaces'
-  | 'Figma Prototypes'
-  | 'Graphic Design'
-  | 'Social Media Creatives'
-  | 'Video Editing';
-
-export interface DesignShowcaseItem {
+export interface CertificationItem {
   id: string;
   title: string;
-  category: Exclude<DesignCategory, 'All'>;
-  tool: string;
-  summary: string;
-  image?: string;
-  palette: [string, string, string];
-  aspect: 'tall' | 'wide' | 'square';
-  isPlaceholder: boolean;
+  issuer: string;
+  date: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  location: string;
+  highlights: string[];
+}
+
+export interface HackathonItem {
+  id: string;
+  name: string;
+  organizer: string;
+  date: string;
+  role: string;
 }
 
 export interface EducationEntry {
@@ -93,6 +96,8 @@ export const portfolioData = {
     ],
     profileImage: './images/harjit-profile.jpg',
     profileImageAlt: 'Portrait of M S Harjit Narayan',
+    resumeUrl: './M_S_Harjit_Narayan_Resume.pdf',
+    resumeFileName: 'M_S_Harjit_Narayan_Resume.pdf',
     aboutHeading: 'A LITTLE ABOUT ME',
     aboutParagraphs: [
       "I'm a third-year Computer Science student specializing in Cybersecurity. I'm passionate about understanding how technology works, building useful web applications, and designing intuitive user experiences.",
@@ -130,7 +135,7 @@ export const portfolioData = {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Designs', href: '#designs' },
+    { label: 'Certifications', href: '#certifications' },
     { label: 'Education', href: '#education' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -289,92 +294,99 @@ export const portfolioData = {
     },
   ] as ProjectItem[],
 
-  designCategories: [
-    'All',
-    'UI/UX Concepts',
-    'Website Interfaces',
-    'Figma Prototypes',
-    'Graphic Design',
-    'Social Media Creatives',
-    'Video Editing',
-  ] as DesignCategory[],
+  certifications: [
+    {
+      id: 'cert-sql',
+      title: 'SQL (Basic, Intermediate, Advanced)',
+      issuer: 'HackerRank',
+      date: 'Apr 2026',
+    },
+    {
+      id: 'cert-andrew',
+      title: 'Build with Andrew',
+      issuer: 'DeepLearning.AI',
+      date: 'Apr 2026',
+    },
+    {
+      id: 'cert-cyber',
+      title: 'Foundations of Cybersecurity',
+      issuer: 'Google / Coursera',
+      date: 'Oct 2025',
+    },
+    {
+      id: 'cert-ai-everyone',
+      title: 'AI for Everyone',
+      issuer: 'DeepLearning.AI',
+      date: 'Apr 2025',
+    },
+  ] as CertificationItem[],
 
-  designs: [
+  experience: [
     {
-      id: 'design-1',
-      title: 'Cyber Audit Console — Dark UI Concept',
-      category: 'UI/UX Concepts',
-      tool: 'Figma',
-      summary: 'High-contrast telemetry dashboard exploration balancing alert legibility and clean spacing.',
-      image: './images/design-collage.jpg',
-      palette: ['#071D29', '#C4E83D', '#A88BFF'],
-      aspect: 'tall',
-      isPlaceholder: true,
+      id: 'exp-supraja',
+      role: 'Cybersecurity Intern',
+      organization: 'Supraja Technologies',
+      period: 'May 2025 – Jul 2025',
+      location: 'Remote, Chennai',
+      highlights: [
+        'Conducted web application vulnerability assessments and penetration testing engagements.',
+        'Identified and documented security vulnerabilities with actionable remediation recommendations.',
+        'Applied industry-standard ethical hacking tools and methodologies.',
+      ],
     },
     {
-      id: 'design-2',
-      title: 'Editorial Developer Landing System',
-      category: 'Website Interfaces',
-      tool: 'Figma',
-      summary: 'Asymmetric magazine-inspired web grid pairing oversized Syne headers with torn-paper dividers.',
-      palette: ['#063B46', '#F7F6EF', '#C4E83D'],
-      aspect: 'wide',
-      isPlaceholder: true,
+      id: 'exp-disai',
+      role: 'Member',
+      organization: 'DiSAI – Digital Security Association of India (Student Chapter, SRMIST Ramapuram)',
+      period: 'Oct 2025 – Present',
+      location: 'SRMIST Ramapuram',
+      highlights: [
+        'Participate in cybersecurity workshops, CTF competitions, and security research initiatives.',
+        'Collaborate with peers on awareness campaigns and knowledge-sharing sessions.',
+      ],
+    },
+  ] as ExperienceItem[],
+
+  hackathons: [
+    {
+      id: 'hack-cyberthon',
+      name: "Cyberthon '26",
+      organizer: 'CCEE, SRM IST',
+      date: 'Mar 2026',
+      role: 'Participant',
     },
     {
-      id: 'design-3',
-      title: 'StudyHive Mobile Flow Prototype',
-      category: 'Figma Prototypes',
-      tool: 'Figma',
-      summary: 'Interactive semester navigation and quick document preview micro-interactions for mobile learners.',
-      palette: ['#A88BFF', '#071D29', '#F7F6EF'],
-      aspect: 'square',
-      isPlaceholder: true,
+      id: 'hack-sih',
+      name: 'Smart India Hackathon (SIH 2025)',
+      organizer: 'SRM IST',
+      date: 'Sep 2025',
+      role: 'Participant',
     },
-    {
-      id: 'design-4',
-      title: 'Zero-Trust Poster Series 01',
-      category: 'Graphic Design',
-      tool: 'Visual Design Studio',
-      summary: 'Swiss-brutalist typographic poster experiment exploring network nodes and bold geometric contrast.',
-      palette: ['#C4E83D', '#111111', '#063B46'],
-      aspect: 'tall',
-      isPlaceholder: true,
-    },
-    {
-      id: 'design-5',
-      title: 'Tech Club Event Carousel Pack',
-      category: 'Social Media Creatives',
-      tool: 'Figma',
-      summary: 'Modular multi-slide announcement templates with cohesive color tokens and scannable typography.',
-      palette: ['#063B46', '#A88BFF', '#F7F6EF'],
-      aspect: 'square',
-      isPlaceholder: true,
-    },
-    {
-      id: 'design-6',
-      title: 'Product Reel & Motion Cut Template',
-      category: 'Video Editing',
-      tool: 'Motion Edit',
-      summary: 'Fast-paced UI reveal sequence synced to beat markers with kinetic typography overlays.',
-      palette: ['#071D29', '#C4E83D', '#F7F6EF'],
-      aspect: 'wide',
-      isPlaceholder: true,
-    },
-  ] as DesignShowcaseItem[],
+  ] as HackathonItem[],
 
   education: [
     {
       id: 'btech-srm',
-      degree: 'B.Tech – Computer Science / Cybersecurity',
+      degree: 'B.Tech – CSE (Cybersecurity)',
       institution: 'SRM Institute of Science and Technology, Ramapuram',
       status: 'Currently in 3rd Year',
-      period: '2024 – 2028 (Editable)',
-      location: 'Chennai, India (Editable)',
+      period: '2024 – 2028',
+      location: 'Chennai, India',
       highlights: [
         'Specializing in Computer Science with a focus on Cybersecurity fundamentals and secure systems.',
-        'Building practical projects spanning AI-based ANPR verification, web platforms, and desktop security tools.',
-        'Combining technical coursework with hands-on UI/UX design, Figma prototyping, and digital media.',
+        'Building practical projects spanning AI-based ANPR verification, web platforms, and AI interior tools.',
+        'Active member of the DiSAI Student Chapter, participating in CTF competitions and security workshops.',
+      ],
+    },
+    {
+      id: 'hsc-holy-family',
+      degree: 'Higher Secondary Education',
+      institution: 'Holy Family Convent Matriculation Higher Secondary School',
+      status: 'Completed',
+      period: 'Jun 2022 – Mar 2024',
+      location: 'Chennai, India',
+      highlights: [
+        'Completed Higher Secondary education with strong foundations in mathematics and computing.',
       ],
     },
   ] as EducationEntry[],

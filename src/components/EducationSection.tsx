@@ -92,7 +92,15 @@ export const EducationSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <ul className="mt-6 grid grid-cols-1 gap-3 border-t border-[#111111]/10 pt-5 md:grid-cols-3">
+                  <ul
+                    className={`mt-6 grid grid-cols-1 gap-3 border-t border-[#111111]/10 pt-5 ${
+                      edu.highlights.length === 1
+                        ? 'md:grid-cols-1'
+                        : edu.highlights.length === 2
+                        ? 'md:grid-cols-2'
+                        : 'md:grid-cols-3'
+                    }`}
+                  >
                     {edu.highlights.map((item) => (
                       <li
                         key={item}

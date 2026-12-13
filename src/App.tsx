@@ -5,7 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { DesignShowcaseSection } from './components/DesignShowcaseSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { EducationSection } from './components/EducationSection';
 import { BeyondCodingSection } from './components/BeyondCodingSection';
 import { ContactSection } from './components/ContactSection';
@@ -22,7 +22,7 @@ export function App() {
           <AboutSection />
           <SkillsSection />
           <ProjectsSection />
-          <DesignShowcaseSection />
+          <CertificationsSection />
           <EducationSection />
           <BeyondCodingSection />
           <ContactSection />
