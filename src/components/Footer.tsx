@@ -21,9 +21,6 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <span className="font-mono text-xs text-[#F7F6EF]/60">
-              Editable config: src/data/portfolioData.ts
-            </span>
             <button
               type="button"
               onClick={scrollToTop}

@@ -73,7 +73,7 @@ export const AboutSection: React.FC = () => {
                   PERSONAL SNAPSHOT
                 </h3>
                 <span className="rounded-full bg-[#C4E83D] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#111111]">
-                  EDITABLE
+                  PROFILE
                 </span>
               </div>
 

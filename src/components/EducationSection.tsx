@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, CheckCircle2, GraduationCap, MapPin, PlusCircle } from 'lucide-react';
+import { Calendar, CheckCircle2, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { TornPaperEdge } from './TornPaperEdge';
 
@@ -114,26 +114,6 @@ export const EducationSection: React.FC = () => {
                 </div>
               </motion.article>
             ))}
-
-            {/* Editable Future / Previous Milestone Slot */}
-            <div className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute top-5 -left-[20px] h-4 w-4 rounded-full border-2 border-dashed border-[#063B46] bg-[#F7F6EF] sm:-left-[28px]"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#111111]/25 bg-[#F7F6EF]/70 px-5 py-4 text-sm text-[#111111]/70">
-                <div className="flex items-center gap-2.5">
-                  <PlusCircle className="h-4 w-4 text-[#063B46]" />
-                  <span>
-                    Need to add prior schooling, workshops, or future internships? Add items to{' '}
-                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-[#063B46]">
-                      education
-                    </code>{' '}
-                    in <code className="font-mono text-xs">src/data/portfolioData.ts</code>.
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

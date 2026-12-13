@@ -459,13 +459,6 @@ export const portfolioData = {
         href: 'https://github.com/Harjitnarayan' as string | null,
         isPlaceholder: false,
       },
-      {
-        id: 'instagram',
-        label: 'Instagram',
-        value: '@your.handle (Placeholder)',
-        href: null as string | null,
-        isPlaceholder: true,
-      },
     ],
     formEndpoint:
       'https://script.google.com/macros/s/AKfycbziokLsREDca_t3DxftWZG6IfRArfsw_4728ISCLOnYfnJR8srxhMewTK1gTfGG_cBBRA/exec' as
