@@ -8,13 +8,13 @@ const formatStat = (num: number, decimals = 0, suffix = '') => {
   return `${formatted}${suffix}`;
 };
 
-// Syne places 3, 4, 5, 7, 9 as descending oldstyle numerals; offset them so all digits align on one flat line.
+// Syne places 3, 4, 5, 7, 9 as descending oldstyle numerals; -0.07em aligns their top & bottom edges flush with 8.
 const SYNE_DIGIT_OFFSET: Record<string, string> = {
-  '3': '-0.105em',
-  '4': '-0.105em',
-  '5': '-0.105em',
-  '7': '-0.105em',
-  '9': '-0.105em',
+  '3': '-0.07em',
+  '4': '-0.07em',
+  '5': '-0.07em',
+  '7': '-0.07em',
+  '9': '-0.07em',
 };
 
 const AnimatedStatCard: React.FC<{
