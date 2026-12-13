@@ -10,7 +10,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative bg-[#F7F6EF] py-20 text-[#111111] paper-grain sm:py-24"
+      className="relative bg-[var(--bg-light)] py-20 text-[#111111] paper-grain sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Eyebrow & Oversized Editorial Heading */}

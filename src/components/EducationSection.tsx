@@ -2,13 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle2, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { TornPaperEdge } from './TornPaperEdge';
+import { ZigzagDivider } from './ZigzagDivider';
 
 export const EducationSection: React.FC = () => {
   return (
     <section
       id="education"
-      className="relative bg-[#F7F6EF] pt-20 text-[#111111] paper-grain sm:pt-24"
+      className="relative bg-[var(--bg-light)] pt-20 text-[#111111] paper-grain sm:pt-24"
     >
       <div className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24">
         {/* Heading */}
@@ -118,7 +118,7 @@ export const EducationSection: React.FC = () => {
         </div>
       </div>
 
-      <TornPaperEdge fillColor="#071D29" position="bottom" />
+      <ZigzagDivider topColor="var(--bg-light)" bottomColor="var(--bg-dark)" />
     </section>
   );
 };

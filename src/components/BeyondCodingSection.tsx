@@ -13,7 +13,7 @@ const iconLookup = {
 
 export const BeyondCodingSection: React.FC = () => {
   return (
-    <section className="relative bg-[#071D29] py-20 text-[#F7F6EF] dark-grid-subtle sm:py-24">
+    <section className="relative bg-[var(--bg-dark)] py-20 text-[#F7F6EF] dark-grid-subtle sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Code2, Palette, Shield, Sparkles } from 'lucide-react';
 import { portfolioData, SkillGroup } from '../data/portfolioData';
 import { TornPaperEdge } from './TornPaperEdge';
+import { ZigzagDivider } from './ZigzagDivider';
 
 const iconMap = {
   Shield,
@@ -43,9 +44,9 @@ export const SkillsSection: React.FC = () => {
       : portfolioData.skills.filter((g) => g.id === selectedCategory);
 
   return (
-    <section id="skills" className="relative bg-[#071D29] text-[#F7F6EF] dark-grid-subtle">
-      {/* Torn-paper top edge from Off-White About section */}
-      <TornPaperEdge fillColor="#F7F6EF" position="top" />
+    <section id="skills" className="relative bg-[var(--bg-dark)] text-[#F7F6EF] dark-grid-subtle">
+      {/* Irregular mountain-peak zigzag divider from light About section to dark Skills section */}
+      <ZigzagDivider topColor="var(--bg-light)" bottomColor="var(--bg-dark)" />
 
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
         <motion.div
