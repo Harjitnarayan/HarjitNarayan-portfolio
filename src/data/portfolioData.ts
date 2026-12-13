@@ -61,6 +61,16 @@ export interface AboutBentoItem {
   subtext: string;
 }
 
+export interface HeroStatItem {
+  id: string;
+  value: number;
+  decimals?: number;
+  suffix?: string;
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
 export interface HackathonItem {
   id: string;
   name: string;
@@ -101,6 +111,37 @@ export const portfolioData = {
       'I BUILD DIGITAL SOLUTIONS.',
       'I THINK CREATIVELY.',
     ],
+    heroStats: [
+      {
+        id: 'stat-cgpa',
+        value: 8.57,
+        decimals: 2,
+        label: 'CGPA',
+        href: '#about',
+      },
+      {
+        id: 'stat-certs',
+        value: 5,
+        suffix: '+',
+        label: 'CERTIFICATIONS',
+        href: '#experience',
+      },
+      {
+        id: 'stat-repos',
+        value: 5,
+        suffix: '+',
+        label: 'GITHUB REPOS',
+        href: 'https://github.com/Harjitnarayan',
+        external: true,
+      },
+      {
+        id: 'stat-hackathons',
+        value: 3,
+        suffix: '+',
+        label: 'HACKATHONS',
+        href: '#experience',
+      },
+    ] as HeroStatItem[],
     profileImage: './images/harjit-profile.jpg',
     profileImageAlt: 'Portrait of M S Harjit Narayan',
     resumeUrl: './M_S_Harjit_Narayan_Resume.pdf',
@@ -139,7 +180,7 @@ export const portfolioData = {
       {
         label: 'EDUCATION',
         value: "SRMIST Ramapuram '28",
-        subtext: 'B.Tech CSE (Cybersecurity)',
+        subtext: 'B.Tech CSE (Cybersecurity) · 8.57 CGPA',
       },
       {
         label: 'HIGHER SECONDARY',

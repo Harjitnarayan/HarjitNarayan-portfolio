@@ -43,7 +43,7 @@ export const AboutSection: React.FC = () => {
             className="space-y-6 lg:col-span-5"
           >
             {/* Layered Editorial Photo Card */}
-            <div className="relative rounded-xl border-2 border-[#111111] bg-[#071D29] p-3 editorial-shadow-dark">
+            <div className="relative rounded-xl border-2 border-[#111111] bg-[#071D29] p-3 editorial-shadow-lime">
               <div
                 aria-hidden="true"
                 className="absolute -top-3 right-6 h-6 w-20 rotate-3 bg-[#A88BFF] border border-[#111111]"

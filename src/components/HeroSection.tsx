@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Lock, Sparkles, Terminal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { HeroStats } from './HeroStats';
 import { TornPaperEdge } from './TornPaperEdge';
 
 export const HeroSection: React.FC = () => {
@@ -132,6 +133,9 @@ export const HeroSection: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </motion.div>
+
+            {/* Animated Hero Stats Row */}
+            <HeroStats />
           </div>
 
           {/* Right Layered Editorial Portrait Frame */}
@@ -175,7 +179,23 @@ export const HeroSection: React.FC = () => {
               {/* Torn-style bottom strip inside card */}
               <div className="mt-3 flex items-center justify-between px-1 pt-1">
                 <div className="flex items-center gap-2">
-                  <Lock className="h-4 w-4 text-[#063B46]" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-[#063B46]"
+                  >
+                    <path
+                      d="M12 2C9.5 4.3 6.5 5.2 3.5 5.4C3.5 12.6 6.4 18.6 12 22C17.6 18.6 20.5 12.6 20.5 5.4C17.5 5.2 14.5 4.3 12 2Z"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M12 4.4C10 6.1 7.6 6.8 5.4 7C5.5 12.5 7.8 17.2 12 19.9C16.2 17.2 18.5 12.5 18.6 7C16.4 6.8 14 6.1 12 4.4Z"
+                      fill="currentColor"
+                    />
+                  </svg>
                   <span className="font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
                     {personal.name}
                   </span>
@@ -186,17 +206,13 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Subtle Floating Badge */}
-            <motion.div
-              animate={{ y: [0, -7, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-5 -left-3 z-20 flex items-center gap-2 rounded-lg border-2 border-[#111111] bg-[#A88BFF] px-3.5 py-2 text-[#111111] editorial-shadow-black sm:-left-6"
-            >
+            {/* Static Layered Badge */}
+            <div className="absolute -bottom-7 -left-3 z-20 flex items-center gap-2 rounded-lg border-2 border-[#111111] bg-[#A88BFF] px-3.5 py-2 text-[#111111] editorial-shadow-black sm:-left-6">
               <Sparkles className="h-4 w-4 shrink-0" />
               <span className="font-mono text-xs font-bold uppercase tracking-wide">
                 Design × Security
               </span>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
 
