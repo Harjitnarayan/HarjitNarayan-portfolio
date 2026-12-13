@@ -1,16 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Layers, MapPin, Shield, Sparkles } from 'lucide-react';
+import { Layers, Shield, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export const AboutSection: React.FC = () => {
-  const { personal, education } = portfolioData;
-  const primaryEdu = education[0];
+  const { personal } = portfolioData;
 
   return (
     <section
       id="about"
-      className="relative bg-[var(--bg-light)] py-20 text-[#111111] paper-grain sm:py-24"
+      className="relative bg-[#F7F6EF] py-20 text-[#111111] paper-grain sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Eyebrow & Oversized Editorial Heading */}
@@ -119,33 +118,27 @@ export const AboutSection: React.FC = () => {
               ))}
             </div>
 
-            {/* Education Summary Card */}
-            {primaryEdu && (
-              <div className="rounded-xl border-2 border-[#111111] bg-[#063B46] p-6 text-[#F7F6EF] editorial-shadow-lime">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#C4E83D] text-[#111111]">
-                      <GraduationCap className="h-5 w-5" />
+            {/* 3x2 Education & Profile Bento Grid */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {personal.aboutBento.map((card) => (
+                <div
+                  key={card.label}
+                  className="flex flex-col justify-between rounded-xl border-2 border-[#111111] bg-[#063B46] p-5 text-[#F7F6EF] editorial-shadow-lime transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C4E83D]">
+                    {card.label}
+                  </span>
+                  <div className="mt-3">
+                    <div className="font-display text-lg font-bold leading-snug text-[#F7F6EF]">
+                      {card.value}
                     </div>
-                    <div>
-                      <span className="font-mono text-xs uppercase tracking-widest text-[#C4E83D]">
-                        EDUCATION
-                      </span>
-                      <h3 className="mt-1 font-display text-lg font-bold text-[#F7F6EF] sm:text-xl">
-                        {primaryEdu.degree}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-[#F7F6EF]/85">
-                        {primaryEdu.institution}
-                      </p>
+                    <div className="mt-1 text-xs text-[#F7F6EF]/85">
+                      {card.subtext}
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A88BFF] bg-[#071D29] px-3 py-1 font-mono text-xs font-semibold text-[#A88BFF]">
-                    <MapPin className="h-3 w-3" />
-                    {primaryEdu.status}
-                  </span>
                 </div>
-              </div>
-            )}
+              ))}
+            </div>
 
             {/* Areas of Interest + Design Tools */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

@@ -13,7 +13,7 @@ const iconLookup = {
 
 export const BeyondCodingSection: React.FC = () => {
   return (
-    <section className="relative bg-[var(--bg-dark)] py-20 text-[#F7F6EF] dark-grid-subtle sm:py-24">
+    <section className="relative bg-[#071D29] py-20 text-[#F7F6EF] dark-grid-subtle sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -23,10 +23,7 @@ export const BeyondCodingSection: React.FC = () => {
           className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"
         >
           <div>
-            <span className="inline-block rounded bg-[#A88BFF] px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#111111]">
-              06 // CREATIVE PULSE
-            </span>
-            <h2 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
+            <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
               BEYOND{' '}
               <span className="font-serifEditorial italic font-normal text-[#C4E83D]">
                 CODING
@@ -71,7 +68,7 @@ export const BeyondCodingSection: React.FC = () => {
                       {item.tag}
                     </span>
                   </div>
-                  <h3 className="font-display text-lg font-extrabold text-[#F7F6EF]">
+                  <h3 className="break-words font-display text-lg font-extrabold text-[#F7F6EF]">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#F7F6EF]/75">

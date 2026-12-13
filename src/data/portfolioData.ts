@@ -48,10 +48,17 @@ export interface CertificationItem {
 export interface ExperienceItem {
   id: string;
   role: string;
+  employmentType: string;
   organization: string;
   period: string;
   location: string;
-  highlights: string[];
+  highlights?: string[];
+}
+
+export interface AboutBentoItem {
+  label: string;
+  value: string;
+  subtext: string;
 }
 
 export interface HackathonItem {
@@ -128,6 +135,38 @@ export const portfolioData = {
       { label: 'Design Tool', value: 'Figma' },
       { label: 'Status', value: 'Open to Collaborations & Internships' },
     ],
+    aboutBento: [
+      {
+        label: 'EDUCATION',
+        value: "SRMIST Ramapuram '28",
+        subtext: 'B.Tech CSE (Cybersecurity)',
+      },
+      {
+        label: 'HIGHER SECONDARY',
+        value: "Holy Family Convent '24",
+        subtext: 'Jun 2022 – Mar 2024',
+      },
+      {
+        label: 'INTERNSHIP',
+        value: 'Supraja Technologies',
+        subtext: 'Cybersecurity Intern',
+      },
+      {
+        label: 'LEADERSHIP & CLUBS',
+        value: 'Algorand & DiSAI',
+        subtext: 'SRMIST Student Chapters',
+      },
+      {
+        label: 'BASE',
+        value: 'Chennai, India',
+        subtext: '3rd-Year Undergraduate',
+      },
+      {
+        label: 'FOCUS',
+        value: 'Security, Web & UI/UX',
+        subtext: 'Figma · Python · React',
+      },
+    ] as AboutBentoItem[],
   },
 
   navigation: [
@@ -135,8 +174,7 @@ export const portfolioData = {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Certifications', href: '#certifications' },
-    { label: 'Education', href: '#education' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Contact', href: '#contact' },
   ],
 
@@ -323,26 +361,35 @@ export const portfolioData = {
 
   experience: [
     {
-      id: 'exp-supraja',
-      role: 'Cybersecurity Intern',
-      organization: 'Supraja Technologies',
-      period: 'May 2025 – Jul 2025',
-      location: 'Remote, Chennai',
-      highlights: [
-        'Conducted web application vulnerability assessments and penetration testing engagements.',
-        'Identified and documented security vulnerabilities with actionable remediation recommendations.',
-        'Applied industry-standard ethical hacking tools and methodologies.',
-      ],
+      id: 'exp-algorand',
+      role: 'Member',
+      employmentType: 'Part-time',
+      organization: 'Algorand Blockchain Club SRM RMP',
+      period: 'Aug 2026 – Present · 5 mos',
+      location: 'Chennai, Tamil Nadu, India · On-site',
     },
     {
       id: 'exp-disai',
       role: 'Member',
-      organization: 'DiSAI – Digital Security Association of India (Student Chapter, SRMIST Ramapuram)',
-      period: 'Oct 2025 – Present',
+      employmentType: 'Part-time',
+      organization: 'DiSAI - Student Chapter SRMIST Ramapuram',
+      period: 'Oct 2025 – Present · 1 yr 3 mos',
       location: 'SRMIST Ramapuram',
       highlights: [
         'Participate in cybersecurity workshops, CTF competitions, and security research initiatives.',
         'Collaborate with peers on awareness campaigns and knowledge-sharing sessions.',
+      ],
+    },
+    {
+      id: 'exp-supraja',
+      role: 'Intern',
+      employmentType: 'Internship',
+      organization: 'Supraja Technologies',
+      period: 'May 2025 – Jul 2025 · 3 mos',
+      location: 'Chennai, Tamil Nadu, India',
+      highlights: [
+        'Web Application Vulnerability Assessment & Penetration Testing.',
+        'Identified and documented security vulnerabilities with actionable remediation recommendations.',
       ],
     },
   ] as ExperienceItem[],
@@ -394,7 +441,7 @@ export const portfolioData = {
   beyondCoding: [
     {
       id: 'bc-1',
-      title: 'UI/UX Experimentation',
+      title: 'UI/UX Craft',
       description: 'Deconstructing everyday apps and sketching sharper layouts, micro-interactions, and accessible flows.',
       tag: 'FIGMA LABS',
       iconName: 'Layers',

@@ -103,7 +103,7 @@ export const ContactSection: React.FC = () => {
           >
             <div>
               <span className="inline-block rounded bg-[#C4E83D] px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#111111]">
-                07 // CONTACT
+                05 // CONTACT
               </span>
               <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-[#F7F6EF] sm:text-5xl">
                 {contact.heading}

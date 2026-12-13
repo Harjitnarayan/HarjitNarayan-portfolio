@@ -4,9 +4,6 @@
 
 @layer base {
   :root {
-    --bg-light: #F7F6EF;
-    --bg-dark: #071D29;
-    --bg-teal: #063B46;
     --teal-deep: #063B46;
     --navy-dark: #071D29;
     --lime-accent: #C4E83D;

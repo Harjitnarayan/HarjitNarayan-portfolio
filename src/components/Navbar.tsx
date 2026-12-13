@@ -46,7 +46,7 @@ export const Navbar: React.FC = () => {
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       >
         {/* Personal Logo Mark */}
         <a
@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
             e.preventDefault();
             handleLinkClick('#home');
           }}
-          className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E83D]"
+          className="group flex items-center gap-2.5 lg:justify-self-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E83D]"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-[#C4E83D] bg-[#063B46] font-display text-sm font-extrabold text-[#C4E83D] transition-transform group-hover:-rotate-6">
             HN
@@ -71,19 +71,19 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Links */}
-        <ul className="hidden items-center gap-1 rounded-full border border-[#F7F6EF]/15 bg-[#063B46]/80 px-2 py-1.5 lg:flex">
+        <ul className="hidden items-center justify-center gap-1 rounded-full border border-[#F7F6EF]/15 bg-[#063B46]/80 px-2 py-1.5 lg:flex lg:justify-self-center">
           {portfolioData.navigation.map((item) => {
             const id = item.href.replace('#', '');
             const isActive = activeSection === id;
             return (
-              <li key={item.href}>
+              <li key={item.href} className="flex items-center justify-center">
                 <a
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(item.href);
                   }}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E83D] ${
+                  className={`relative inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-center font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E83D] ${
                     isActive
                       ? 'bg-[#C4E83D] text-[#111111]'
                       : 'text-[#F7F6EF]/80 hover:text-[#F7F6EF]'
@@ -96,17 +96,17 @@ export const Navbar: React.FC = () => {
           })}
         </ul>
 
-        {/* Right Résumé Pill + Mobile Trigger */}
-        <div className="flex items-center gap-3">
+        {/* Right Resume Pill + Mobile Trigger */}
+        <div className="flex items-center gap-3 lg:justify-self-end">
           <a
             href={portfolioData.personal.resumeUrl}
             download={portfolioData.personal.resumeFileName}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download Résumé PDF"
+            aria-label="Download Resume PDF"
             className="hidden items-center gap-1.5 rounded-full bg-[#C4E83D] px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] transition-transform hover:-translate-y-0.5 hover:brightness-105 sm:inline-flex"
           >
-            <span>RÉSUMÉ</span>
+            <span>RESUME</span>
             <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
           </a>
 
@@ -144,7 +144,7 @@ export const Navbar: React.FC = () => {
                         e.preventDefault();
                         handleLinkClick(item.href);
                       }}
-                      className={`block rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
+                      className={`block rounded-lg px-4 py-2.5 text-center font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors ${
                         isActive
                           ? 'bg-[#C4E83D] text-[#111111]'
                           : 'text-[#F7F6EF]/85 hover:bg-[#063B46] hover:text-[#F7F6EF]'
@@ -163,7 +163,7 @@ export const Navbar: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C4E83D] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111]"
                 >
-                  <span>RÉSUMÉ</span>
+                  <span>RESUME</span>
                   <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
                 </a>
               </li>
