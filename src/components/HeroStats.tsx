@@ -8,6 +8,15 @@ const formatStat = (num: number, decimals = 0, suffix = '') => {
   return `${formatted}${suffix}`;
 };
 
+// Syne places 3, 4, 5, 7, 9 as descending oldstyle numerals; -0.07em aligns their top & bottom edges flush with 8.
+const SYNE_DIGIT_OFFSET: Record<string, string> = {
+  '3': '-0.07em',
+  '4': '-0.07em',
+  '5': '-0.07em',
+  '7': '-0.07em',
+  '9': '-0.07em',
+};
+
 const AnimatedStatCard: React.FC<{
   stat: HeroStatItem;
   index: number;
@@ -74,8 +83,23 @@ const AnimatedStatCard: React.FC<{
       onClick={() => onNavigate(stat)}
       className="group flex h-full min-h-[104px] w-full flex-col justify-center rounded-xl border-2 border-[#C4E83D] bg-[#063B46] px-4 py-4 text-left editorial-shadow-black transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A88BFF]"
     >
-      <div className="font-sans text-2xl font-extrabold leading-none tracking-tight text-[#C4E83D] tabular-nums sm:text-[1.85rem]">
-        {displayValue}
+      <div
+        aria-label={displayValue}
+        className="inline-flex items-baseline font-display text-2xl font-extrabold leading-none tracking-tight text-[#C4E83D] font-lining-nums sm:text-[1.75rem]"
+      >
+        {displayValue.split('').map((char, i) => {
+          const offset = SYNE_DIGIT_OFFSET[char];
+          return (
+            <span
+              key={i}
+              aria-hidden="true"
+              className="inline-block"
+              style={offset ? { transform: `translateY(${offset})` } : undefined}
+            >
+              {char}
+            </span>
+          );
+        })}
       </div>
       <div className="mt-3 flex items-center gap-1.5">
         <span className="whitespace-nowrap font-mono text-[10px] font-bold uppercase leading-none tracking-[0.08em] text-[#F7F6EF]/85">
